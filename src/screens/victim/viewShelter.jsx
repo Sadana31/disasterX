@@ -5,29 +5,43 @@ import Sidebar from "./victimSidebar";
 export default function ViewShelter() {
   const [isOpen, setIsOpen] = useState(false); 
   const [shelters, setShelters] = useState([]);
-
+  const [victims, setVictims] = useState([]);
   const navigate = useNavigate(); // 🔥 navigation engine
 
   // 🔥 FETCH FROM BACKEND
   const fetchShelters = async () => {
-    try {
-      const res = await fetch("http://localhost:3000/shelters");
-      const data = await res.json();
+  try {
+    const [sRes, vRes] = await Promise.all([
+      fetch("http://localhost:3000/shelters"),
+      fetch("http://localhost:3000/victims")
+    ]);
 
-      const formatted = data.map((s, index) => ({
+    const sData = await sRes.json();
+    const vData = await vRes.json();
+
+    setVictims(vData);
+
+    const formatted = sData.map((s, index) => {
+      const count = vData.filter(
+        v => v.SHELTERID === Number(s.SHELTERID)
+      ).length;
+
+      return {
         id: index + 1,
         name: s.SHELTERNAME,
         area: s.LOCATION,
         capacity: s.CAPACITY,
-        occupancy: s.OCCUPANCY,
-        status: s.OCCUPANCY >= s.CAPACITY ? "Full" : "Open",
-      }));
+        occupancy: count, // 🔥 REAL occupancy
+        status: count >= s.CAPACITY ? "Full" : "Open",
+      };
+    });
 
-      setShelters(formatted);
-    } catch (err) {
-      console.error("Fetch error:", err);
-    }
-  };
+    setShelters(formatted);
+
+  } catch (err) {
+    console.error("Fetch error:", err);
+  }
+};
 
   useEffect(() => {
     fetchShelters();

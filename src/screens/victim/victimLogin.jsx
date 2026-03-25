@@ -7,7 +7,7 @@ const VictimLogin = () => {
   const handleLogin = (e) => {
     e.preventDefault();
     // Navigates to the functional sub-route we set up in App.jsx
-    navigate('/victim/request-help');
+    navigate('/victim/view-shelter');
   };
 
   return (
