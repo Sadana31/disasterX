@@ -101,6 +101,33 @@ app.post("/add-victim", async (req, res) => {
   await conn.close();
 });
 
+app.post("/add-disaster", async (req, res) => {
+  const { type, startDate, endDate, severity, status } = req.body;
+
+  const conn = await oracledb.getConnection(dbConfig);
+
+  await conn.execute(
+    `INSERT INTO Disaster 
+     (DisasterID, DisasterType, StartDate, EndDate, SeverityLevel, Status)
+     VALUES (disaster_seq.NEXTVAL, :type, TO_DATE(:startDate, 'YYYY-MM-DD'), 
+             TO_DATE(:endDate, 'YYYY-MM-DD'), :severity, :status)`,
+
+    {
+      type,
+      startDate,
+      endDate,
+      severity,
+      status
+    },
+
+    { autoCommit: true }
+  );
+
+  res.json({ message: "Disaster added 🌪️🔥" });
+
+  await conn.close();
+});
+
 app.post("/add-shelter", async (req, res) => {
   const { name, location, capacity, occupancy, areaId } = req.body;
   const conn = await oracledb.getConnection(dbConfig);

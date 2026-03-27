@@ -18,6 +18,7 @@ import ShelterResources from "./screens/shelter/shelterResources";
 import ResourceOverview from "./screens/organization/resourceOverview";
 import ShelterOverview from "./screens/organization/shelterOverview";
 import AreaWorkList from "./screens/organization/areaWorkList";
+import DisasterViewing from "./screens/organization/disasterViewing";
 
 // Layout Wrapper 
 const RoleLayout = () => (
@@ -116,6 +117,7 @@ export default function App() {
         <Route path="resources" element={<ResourceOverview />} />
         <Route path="shelters" element={<ShelterOverview />} />
         <Route path="areas" element={<AreaWorkList />} />
+        <Route path="disasters" element={<DisasterViewing />} />
       </Route>
 
       {/* FALLBACK / 404 */}
